@@ -1,7 +1,7 @@
 # framework-php-1
 
 
-[Basic stracture](https://github.com/semiromid/framework-php-1/wiki/Home/_edit)
+[Basic stracture](https://github.com/semiromid/framework-php-1/wiki/Basic-stracture)
 
 [Web-config](https://github.com/semiromid/framework-php-1/wiki/Home/_edit)
 
