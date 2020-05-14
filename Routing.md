@@ -9,6 +9,10 @@
 
 ### One Routing
 
+``` php
+req($url, $controller, $action, $request_method, $reg_exp)
+```
+
 - `$url` (string|regexp) - URL or regular expression. If use regular expression need to set parameter `$reg_exp` to `true`.
 
 - `$controller` (string) - Classlink to controller. As example: `"\app\controllers\IndexController"`
@@ -19,6 +23,3 @@
 
 - `$reg_exp` (boolean) [default is false] - if is`true` will use regular expression in `$url`. As example: `"/^\/upload\/post.*$/"`
 
-``` php
-req($url, $controller, $action, $request_method, $reg_exp)
-```
