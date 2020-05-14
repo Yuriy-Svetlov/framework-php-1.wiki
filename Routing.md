@@ -23,3 +23,26 @@ req($url, $controller, $action, $request_method, $reg_exp)
 
 - `$reg_exp` (boolean) [default is false] - if is`true` will use regular expression in `$url`. As example: `"/^\/upload\/post.*$/"`
 
+
+**Example**
+
+``` php
+<?php
+namespace app\config\routing;
+use approot\AppRouting;
+
+class Routing extends AppRouting
+{
+
+    public function init(){
+
+    	$this->req("/", "\app\controllers\IndexController", "index", ["GET"]);
+        $this->req("/web", "\app\controllers\WebController", "index");
+        $this->req("/^\/web\/panel.*$/", "\app\controllers\PanelController", "index", false, true);
+
+        \approot\classes\ResponseCode::code(404);
+
+    }
+}
+``` 
+
