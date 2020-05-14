@@ -17,7 +17,7 @@
 
 - `$request_method` (false|array) [default is false] - default all request methods are allowed. Can be array of allow request methods, as example: `["GET", "POST", "PUT", "DELETE"]` and other.
 
-- `$reg_exp` (boolean) [default is false] - if is`true` will use regular expression in `$url`
+- `$reg_exp` (boolean) [default is false] - if is`true` will use regular expression in `$url`. As example: `"/^\/upload\/post.*$/"`
 
 ``` php
 req($url, $controller, $action, $request_method, $reg_exp)
