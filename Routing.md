@@ -13,7 +13,7 @@
 req($url, $controller, $action, $request_method, $reg_exp)
 ```
 
-- `$url` (string|regexp) - URL or regular expression. If use regular expression need to set parameter `$reg_exp` to `true`.
+- `$url` (string|regexp) - URL or regular expression. If use regular expression need to set parameter `$reg_exp` to `true`. Example use regular expression: `"/^\/upload\/post.*$/"`
 
 - `$controller` (string) - Classlink to controller. As example: `"\app\controllers\IndexController"`
 
@@ -21,7 +21,7 @@ req($url, $controller, $action, $request_method, $reg_exp)
 
 - `$request_method` (false|array) [default is false] - default all request methods are allowed. Can be array of allow request methods, as example: `["GET", "POST", "PUT", "DELETE"]` and other.
 
-- `$reg_exp` (boolean) [default is false] - if is`true` will use regular expression in `$url`. As example: `"/^\/upload\/post.*$/"`
+- `$reg_exp` (boolean) [default is false] - if is`true` will use regular expression in `$url`.
 
 
 **Example**
@@ -45,4 +45,44 @@ class Routing extends AppRouting
     }
 }
 ``` 
+
+### Group Routing
+
+``` php
+group($url, $request_method, $reg_exp)
+```
+
+- `$url` (string|regexp) - URL or regular expression. If use regular expression need to set parameter `$reg_exp` to `true`. Example use regular expression: `"/^\/upload\/post.*$/"`
+
+- `$request_method` (false|array) [default is false] - default all request methods are allowed. Can be array of allow request methods, as example: `["GET", "POST", "PUT", "DELETE"]` and other.
+
+- `$reg_exp` (boolean) [default is false] - if is`true` will use regular expression in `$url`.
+
+
+**Example**
+
+``` php
+<?php
+namespace app\config\routing;
+use approot\AppRouting;
+
+class Routing extends AppRouting
+{
+
+    public function init(){
+
+	if($this->group("/my", ["POST","GET"])){
+	     $this->req("/my", "\app\controllers\MyController", "index", ["GET"]);
+	     $this->req("/my/post", "\app\controllers\PostController", "index", ["POST"]);
+	}
+
+        \approot\classes\ResponseCode::code(404);
+    }
+
+}
+```
+
+
+
+
 
