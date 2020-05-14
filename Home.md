@@ -5,7 +5,7 @@
 
 [Web-config](https://github.com/semiromid/framework-php-1/wiki/Web-config)
 
-[Routing](https://github.com/semiromid/framework-php-1/wiki/Home/_edit)
+[Routing](https://github.com/semiromid/framework-php-1/wiki/Routing)
 
 [Controller](https://github.com/semiromid/framework-php-1/wiki/Home/_edit)
 
