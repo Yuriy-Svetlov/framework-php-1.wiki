@@ -1,6 +1,9 @@
 # Web-config
 
+### Destination
+
 `/config/web.php`
+
 
 ### Bsic configue
 
