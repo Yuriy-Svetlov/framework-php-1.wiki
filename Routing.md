@@ -3,9 +3,13 @@
 ### Destination
 `/config/routing/`
 
+_________
+
 ### Types routing
 * One Routing
 * Group Routing
+
+_________
 
 ### One Routing
 
@@ -45,6 +49,8 @@ class Routing extends AppRouting
     }
 }
 ``` 
+
+_________
 
 ### Group Routing
 
