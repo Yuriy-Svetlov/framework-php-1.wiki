@@ -68,7 +68,7 @@ server {
 ```
 
 4) Open site
-5) Go to Debug panel and tab "Show - validation log"
+5) Go to Debug panel and tab "Show - validation log". Default URL debug panel is:  your_domain.com/`AdFGFggGHhhHHyhhhbfi9878IK/debug_panhel`
 6) Look to `/runtime/logs/` - must be 2 file log `error.log` and `error validation.log`. If they was not created, check your privilege.
 
 
