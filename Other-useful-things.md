@@ -33,7 +33,7 @@ isOPTIONS
 
 ***
 
-Response HTTP code
+Send response HTTP code
 
 `\approot\classes\ResponseCode::code($code)`
 
