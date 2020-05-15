@@ -1,6 +1,10 @@
 # framework-php-1
 
 
+### Installation
+[Installation](https://github.com/semiromid/framework-php-1/wiki/Installation)
+
+### How to use
 [Basic stracture](https://github.com/semiromid/framework-php-1/wiki/Basic-stracture)
 
 [Web-config](https://github.com/semiromid/framework-php-1/wiki/Web-config)
