@@ -2,7 +2,7 @@
 
 ### Destination
 
-`app\models`
+`/models/`
 
 ### Description
 
