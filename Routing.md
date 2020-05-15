@@ -122,6 +122,7 @@ class Routing extends AppRouting
 	if($this->group("/^\/my.*$/", false, true)){
 	     $this->req("/my", "\app\controllers\MyController", "index", ["GET"]);
 	     $this->req("/my/post", "\app\controllers\PostController", "index", ["POST"]);
+             $this->req("/my/post/user", "\app\controllers\UserController", "index");
 	}
 
         \approot\classes\ResponseCode::code(404);
