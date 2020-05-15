@@ -1,10 +1,10 @@
 ### Installation
 
-1. Download [https://github.com/semiromid/framework-php-1](https://github.com/semiromid/framework-php-1)
+1) Download [https://github.com/semiromid/framework-php-1](https://github.com/semiromid/framework-php-1)
 
-2. Put in web folder
+2) Put in web folder
 
-3. Setting web root for: `./public_html/index.php`
+3) Setting web root for: `./public_html/index.php`
 
 
 
@@ -67,8 +67,8 @@ server {
 }
 ```
 
-4. Open site
-5. Go to Debug panel
+4) Open site
+5) Go to Debug panel
 
 
 
