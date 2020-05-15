@@ -41,8 +41,8 @@ class Routing extends AppRouting
     public function init(){
 
     	$this->req("/", "\app\controllers\IndexController", "index", ["GET"]);
-        $this->req("/web", "\app\controllers\WebController", "index");
-        $this->req("/^\/web\/panel.*$/", "\app\controllers\PanelController", "index", false, true);
+        $this->req("/web", "\app\controllers\index\WebController", "index");
+        $this->req("/^\/web\/panel.*$/", "\app\controllers\index\web\PanelController", "index", false, true);
 
         \approot\classes\ResponseCode::code(404);
 
