@@ -47,7 +47,7 @@ return_Str($str, $resp_code, $header)
 
 __________
 
-Example
+**Examples**
 
 ``` php
 <?php
