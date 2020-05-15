@@ -1,4 +1,14 @@
 ### Installation
+___________
+**Requirements**
+
+mbstring
+
+[https://www.php.net/manual/en/mbstring.installation.php](https://www.php.net/manual/en/mbstring.installation.php)
+
+Example lnstall for UNIX
+`sudo apt-get install php7.0-mbstring`
+_____________
 
 1) Download [https://github.com/semiromid/framework-php-1](https://github.com/semiromid/framework-php-1)
 
