@@ -120,7 +120,7 @@ class Routing extends AppRouting
     public function init(){
 
 	if($this->group("/^\/my.*$/", false, true)){
-	     $this->req("/my", "\app\controllers\my\IndexController", "index", ["GET"]);
+	     $this->req("/my", "\app\controllers\my\IndexController", "index", ["GET", "POST", "PUT"]);
 	     $this->req("/my/post", "\app\controllers\my\PostController", "index", ["POST"]);
              $this->req("/my/post/user", "\app\controllers\my\post\UserController", "index");
 	}
