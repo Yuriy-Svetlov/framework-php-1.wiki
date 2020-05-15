@@ -76,7 +76,9 @@ $h2 = Sanitize::html_sanitize($data["data"]["view"]["h2"]);
 	     <?php echo $h2; ?>
 	</h2>
 
-	<a target="_blank" href="//my-framework-php/AdFGFggGHhhHHyhhhbfi9878IK/debug_panhel">Debug panel</a>
+	<a target="_blank" href="//my-framework-php/AdFGFggGHhhHHyhhhbfi9878IK/debug_panhel">
+            Debug panel
+        </a>
 	<br>
 	Examples:
 	<br>
