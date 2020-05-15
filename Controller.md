@@ -4,6 +4,49 @@
 
 `app\controllers\`
 
+### Methods
+
+______________
+Response of data in JSON format
+
+``` php
+return_JSON($data, $resp_code, $header)
+```
+
+- `$data` (array) - JSON data
+- `$resp_code` (bool) [default is false] - Code HTTP response, default 200. If will be 'false' HTTP code will not be setted. 
+- `$header` (bool) [default is false] - Header HTTP response, default is 'Content-Type: application/json', if will set 'false' this header will not be sended.
+
+__________
+
+
+Response HTML document output
+
+``` php
+return_Layout($path_layout, $data, $resp_code, $header)
+```
+
+- `$path_layout` (string) - Path to document HTML layout
+- `$data` (array) - any data 
+- `$resp_code` (bool) [default is false] - Code HTTP response, default 200. If will be 'false' HTTP code will not be setted. 
+- `$header` (bool) [default is false] - Header HTTP response, default is 'Content-Type: application/json', if will set 'false' this header will not be sended.
+
+__________
+
+
+
+Response string data
+
+``` php
+return_Str($str, $resp_code, $header)
+```
+
+- `$str` (string) - String data.
+- `$resp_code` (bool) [default is false] - Code HTTP response, default 200. If will be 'false' HTTP code will not be setted. 
+- `$header` (bool) [default is false] - Header HTTP response, default is 'Content-Type: application/json', if will set 'false' this header will not be sended.
+
+__________
+
 Example
 
 ``` php
