@@ -25,10 +25,14 @@ beforeValidation()
 ```
 _________
 
-`retunr` (array) - Array must contains data for validation. For creating rules see: [assertions](https://github.com/webmozart/assert#assertions)
+For data validation
+
 ``` php
 rules()
 ```
+
+- `retunr` (array) - Array must contains data for validation. For creating rules see: [assertions](https://github.com/webmozart/assert#assertions)
+
 Format array
 
 ```
