@@ -4,7 +4,7 @@
 
 2) Put in web folder
 
-3) Setting web root for: `./public_html/index.php`
+3) Setting web server. Web root is: `./public_html/index.php`
 
 
 
@@ -68,7 +68,8 @@ server {
 ```
 
 4) Open site
-5) Go to Debug panel
+5) Go to Debug panel and tab "Show - validation log"
+6) Look to `/runtime/logs/` - must be 2 file log `error.log` and `error validation.log`. If they was not created, check your privilege.
 
 
 
