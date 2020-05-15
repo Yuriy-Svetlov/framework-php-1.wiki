@@ -2,7 +2,7 @@
 
 ### Destination
 
-`app\controllers\`
+/controllers/
 
 ### Methods
 
