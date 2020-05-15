@@ -65,7 +65,28 @@ group($url, $request_method, $reg_exp)
 - `$reg_exp` (boolean) [default is false] - if is`true` will use regular expression in `$url`.
 
 
-**Example**
+**Examples**
+
+``` php
+<?php
+namespace app\config\routing;
+use approot\AppRouting;
+
+class Routing extends AppRouting
+{
+
+    public function init(){
+
+	if($this->group("/my")){
+	     $this->req("/my", "\app\controllers\MyController", "index");
+	     $this->req("/my/post", "\app\controllers\PostController", "index");
+	}
+
+        \approot\classes\ResponseCode::code(404);
+    }
+
+}
+```
 
 ``` php
 <?php
@@ -88,6 +109,26 @@ class Routing extends AppRouting
 }
 ```
 
+``` php
+<?php
+namespace app\config\routing;
+use approot\AppRouting;
+
+class Routing extends AppRouting
+{
+
+    public function init(){
+
+	if($this->group("/^\/my.*$/", false, true)){
+	     $this->req("/my", "\app\controllers\MyController", "index", ["GET"]);
+	     $this->req("/my/post", "\app\controllers\PostController", "index", ["POST"]);
+	}
+
+        \approot\classes\ResponseCode::code(404);
+    }
+
+}
+```
 
 
 
