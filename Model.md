@@ -135,9 +135,8 @@ Getting model error
 getError()
 ```
 
-``` php
 - `return` (array) - If occurred error validation, then returned array.
-```
+
 Array structure is:
 
 ```
