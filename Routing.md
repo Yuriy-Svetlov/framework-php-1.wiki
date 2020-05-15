@@ -78,8 +78,8 @@ class Routing extends AppRouting
     public function init(){
 
 	if($this->group("/my")){
-	     $this->req("/my", "\app\controllers\MyController", "index");
-	     $this->req("/my/post", "\app\controllers\PostController", "index");
+	     $this->req("/my", "\app\controllers\my\IndexController", "index");
+	     $this->req("/my/post", "\app\controllers\my\PostController", "index");
 	}
 
         \approot\classes\ResponseCode::code(404);
@@ -99,8 +99,8 @@ class Routing extends AppRouting
     public function init(){
 
 	if($this->group("/my", ["POST","GET"])){
-	     $this->req("/my", "\app\controllers\MyController", "index", ["GET"]);
-	     $this->req("/my/post", "\app\controllers\PostController", "index", ["POST"]);
+	     $this->req("/my", "\app\controllers\my\IndexController", "index", ["GET"]);
+	     $this->req("/my/post", "\app\controllers\my\PostController", "index", ["POST"]);
 	}
 
         \approot\classes\ResponseCode::code(404);
@@ -120,9 +120,9 @@ class Routing extends AppRouting
     public function init(){
 
 	if($this->group("/^\/my.*$/", false, true)){
-	     $this->req("/my", "\app\controllers\MyController", "index", ["GET"]);
-	     $this->req("/my/post", "\app\controllers\PostController", "index", ["POST"]);
-             $this->req("/my/post/user", "\app\controllers\UserController", "index");
+	     $this->req("/my", "\app\controllers\my\IndexController", "index", ["GET"]);
+	     $this->req("/my/post", "\app\controllers\my\PostController", "index", ["POST"]);
+             $this->req("/my/post/user", "\app\controllers\my\post\UserController", "index");
 	}
 
         \approot\classes\ResponseCode::code(404);
