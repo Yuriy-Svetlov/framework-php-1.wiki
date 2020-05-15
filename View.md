@@ -80,9 +80,13 @@ $h2 = Sanitize::html_sanitize($data["data"]["view"]["h2"]);
 	<br>
 	Examples:
 	<br>
-	<a target="_blank" href="//my-framework-php/my">my-framework-php/my</a>
+	<a target="_blank" href="//my-framework-php/my">
+            my-framework-php/my
+        </a>
 	<br>
-	<a target="_blank" href="//my-framework-php/my/post">my-framework-php/my/post</a>
+	<a target="_blank" href="//my-framework-php/my/post">
+            my-framework-php/my/post
+        </a>
 </div>
 
 ```
