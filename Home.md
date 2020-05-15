@@ -9,6 +9,6 @@
 
 [Controller](https://github.com/semiromid/framework-php-1/wiki/Controller)
 
-[Model](https://github.com/semiromid/framework-php-1/wiki/Home/_edit)
+[Model](https://github.com/semiromid/framework-php-1/wiki/Model)
 
-[View](https://github.com/semiromid/framework-php-1/wiki/Home/_edit)
+[View]()
