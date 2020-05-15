@@ -90,7 +90,7 @@ As example:
      'error_log' => '/var/log/php/php_errors.log'
  ],
  'models' => [
-     'error_log' => '/var/log/php/errors_validation.log'
+     'error_log' => '/var/log/php/php_errors_validation.log'
  ],
 ```
 
