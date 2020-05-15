@@ -7,7 +7,7 @@
 
 [Routing](https://github.com/semiromid/framework-php-1/wiki/Routing)
 
-[Controller](https://github.com/semiromid/framework-php-1/wiki/Home/_edit)
+[Controller](https://github.com/semiromid/framework-php-1/wiki/Controller)
 
 [Model](https://github.com/semiromid/framework-php-1/wiki/Home/_edit)
 
