@@ -82,7 +82,7 @@ server {
 ```
 
 ### 4) 
-Go to `/config/web.php` and setting your path PHP of logs. 
+Go to `/config/web.php` and setting your path to PHP of logs. 
 As example:
 
 ``` php
