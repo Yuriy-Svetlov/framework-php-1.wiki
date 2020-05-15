@@ -11,11 +11,14 @@ Example lnstall for UNIX
 
 _____________
 
-1) Download [https://github.com/semiromid/framework-php-1](https://github.com/semiromid/framework-php-1)
+### 1) 
+Download [https://github.com/semiromid/framework-php-1](https://github.com/semiromid/framework-php-1)
 
-2) Put in web folder
+### 2) 
+Put in web folder
 
-3) Setting web server. Web root is: `./public_html/index.php`
+### 3) 
+Setting web server. Web root is: `./public_html/index.php`
 
 
 
@@ -78,8 +81,11 @@ server {
 }
 ```
 
-4) Open site
-5) Go to `/config/web.php` and setting your path PHP of logs. 
+### 4) 
+Open site on base page
+
+### 5) 
+Go to `/config/web.php` and setting your path PHP of logs. 
 As example:
 
 ``` php
@@ -91,11 +97,13 @@ As example:
  ],
 ```
 
-6) Go to `/config/web.php` and add your IP for remote access to debug panel if you need:
+### 6) 
+Go to `/config/web.php` and add your IP for remote access to debug panel if you need:
 
 `'allow_ips' => ['127.0.0.1', '::1'],`
 
-7) Go to Debug panel and tab "Show - validation log". Default in `/config/web.php` URL debug panel is:  your_domain.com/`AdFGFggGHhhHHyhhhbfi9878IK/debug_panhel`
+### 7) 
+Go to Debug panel and tab "Show - validation log". Default in `/config/web.php` URL debug panel is:  your_domain.com/`AdFGFggGHhhHHyhhhbfi9878IK/debug_panhel`
 
 Look to your logs, must be 2 file log `php_errors.log` and `errors_validation.log`. If they was not created, check your privilege. 
 
