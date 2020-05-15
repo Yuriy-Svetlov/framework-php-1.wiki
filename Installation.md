@@ -79,10 +79,7 @@ server {
 ```
 
 4) Open site
-5) Go to Debug panel and tab "Show - validation log". Default URL debug panel is:  your_domain.com/`AdFGFggGHhhHHyhhhbfi9878IK/debug_panhel`
-6) Look to `/runtime/logs/` - must be 2 file log `error.log` and `error validation.log`. If they was not created, check your privilege. 
-
-Or go to `/config/web.php` and setting your path PHP of logs. 
+5) Go to `/config/web.php` and setting your path PHP of logs. 
 As example:
 
 ``` php
@@ -94,6 +91,12 @@ As example:
  ],
 ```
 
-7) Go to `/config/web.php` and add your IP for remote access to debug panel if you need:
+6) Go to `/config/web.php` and add your IP for remote access to debug panel if you need:
 
 `'allow_ips' => ['127.0.0.1', '::1'],`
+
+7) Go to Debug panel and tab "Show - validation log". Default in `/config/web.php` URL debug panel is:  your_domain.com/`AdFGFggGHhhHHyhhhbfi9878IK/debug_panhel`
+
+Look to your logs, its must be 2 file log `php_errors.log` and `errors_validation.log`. If they was not created, check your privilege. 
+
+
