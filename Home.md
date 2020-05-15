@@ -12,3 +12,5 @@
 [Model](https://github.com/semiromid/framework-php-1/wiki/Model)
 
 [View](https://github.com/semiromid/framework-php-1/wiki/View)
+
+[Debug panel](https://github.com/semiromid/framework-php-1/wiki/Debug-panel)
