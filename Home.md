@@ -11,4 +11,4 @@
 
 [Model](https://github.com/semiromid/framework-php-1/wiki/Model)
 
-[View]()
+[View](https://github.com/semiromid/framework-php-1/wiki/View)
