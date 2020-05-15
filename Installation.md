@@ -82,6 +82,6 @@ server {
 5) Go to Debug panel and tab "Show - validation log". Default URL debug panel is:  your_domain.com/`AdFGFggGHhhHHyhhhbfi9878IK/debug_panhel`
 6) Look to `/runtime/logs/` - must be 2 file log `error.log` and `error validation.log`. If they was not created, check your privilege.
 
-7) Go to `/config/web.php` and add your IP for access to debug panel:
+7) Go to `/config/web.php` and add your IP for remote access to debug panel if you need:
 
 `'allow_ips' => ['127.0.0.1', '::1'],`
