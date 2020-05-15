@@ -58,7 +58,10 @@ on based
 
 ***
 
-
-
-
+For production recommended
+Go to `/app/`
+```
+composer dump-autoload -o
+composer dump-autoload --apcu
+```
 
