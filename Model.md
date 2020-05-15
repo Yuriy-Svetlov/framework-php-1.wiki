@@ -134,6 +134,17 @@ Getting model error
 ``` php
 getError()
 ```
+
+``` php
+- `return` (array) - If occurred error validation, then returned array.
+```
+Array structure is:
+
+```
+$arr["message"]
+$arr["property"]
+$arr["class"]
+```
 _________
 
 Cleans error message characters for template `'/([^\\\:\w \]\[]+)/ui`. May be redefined for own rule or turn off cleans. May be better use `htmlspecialchars($str, ENT_QUOTES | ENT_HTML5, "UTF-8")`
