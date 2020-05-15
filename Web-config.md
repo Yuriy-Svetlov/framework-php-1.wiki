@@ -30,7 +30,7 @@ return [
 
 	'logger' => [
 		'default' => [
-                        // For logging messages to error.log
+                        // For using standard logging but with change path error.log and other (see: approot\classes\Logger in method init())
 			'init' => true
 		]
 	]
