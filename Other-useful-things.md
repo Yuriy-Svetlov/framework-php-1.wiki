@@ -41,6 +41,9 @@ Send response HTTP code
 
 `\approot\classes\Sanitize::html_sanitize(string $str)`
 
+on based
+
+`htmlspecialchars($str, ENT_QUOTES | ENT_HTML5, "UTF-8")`
 
 ***
 
