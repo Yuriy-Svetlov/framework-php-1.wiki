@@ -45,7 +45,7 @@ Response HTTP code
 ***
 
 
-Remove symbols except `\\\:\w \]\[`
+Remove all symbols except `\\\:\w \]\[`
 
 `\approot\classes\Sanitize::del_all_except(string $str)`
 
