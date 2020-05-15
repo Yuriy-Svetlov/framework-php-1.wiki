@@ -2,7 +2,7 @@
 
 ### Destination
 
-/controllers/
+`/controllers/`
 
 ### Methods
 
