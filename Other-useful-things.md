@@ -52,6 +52,10 @@ Remove all symbols except `\\\:\w \]\[`
 
 `\approot\classes\Sanitize::del_all_except(string $str)`
 
+on based
+
+`preg_replace('/([^\\\:\w \]\[]+)/ui', " ", $msg)`
+
 ***
 
 
