@@ -12,6 +12,11 @@ Example lnstall for UNIX
 _____________
 
 ### 1) 
+
+`git clone git@github.com:semiromid/framework-php-1.git ./.`
+
+or
+
 Download [https://github.com/semiromid/framework-php-1](https://github.com/semiromid/framework-php-1)
 
 ### 2) 
