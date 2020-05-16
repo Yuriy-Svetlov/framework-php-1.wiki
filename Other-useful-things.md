@@ -59,20 +59,6 @@ on based
 
 ***
 
-**For production recommended go to** `/app/`
-```
-composer dump-autoload -o
-composer dump-autoload --apcu
-```
-
-Go to in `/public_html/index.php` and comment
-
-```
-// defined('APP1_DEBUG') or define('APP1_DEBUG', true);
-// defined('APP1_ENV') or define('APP1_ENV', 'dev'); 
-```
-***
-
 **Deny all IP except there in array**
 
 ``` php
