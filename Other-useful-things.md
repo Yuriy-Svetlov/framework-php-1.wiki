@@ -76,7 +76,7 @@ Go to in `/public_html/index.php` and comment
 **Deny all IP except there in array**
 
 ``` php
-if (!in_array(@$_SERVER['REMOTE_ADDR'], ['127.0.0.1', '::1', '109.87.54.192'])) {
+if (!in_array(@$_SERVER['REMOTE_ADDR'], ['127.0.0.1', '::1', '105.73.67.143'])) {
 	http_response_code(404);
 	die();
 }
