@@ -69,7 +69,16 @@ if (!in_array(@$_SERVER['REMOTE_ADDR'], ['127.0.0.1', '::1', '105.73.67.143'])) 
 ```
 ***
 
+**Allow only HTTPS requests**
 
+``` php
+if (isset(@$_SERVER['HTTPS']) === false || @$_SERVER['HTTPS'] === 'off') { 
+	http_response_code(404);
+	die();
+}
+```
+
+***
 
 
 
