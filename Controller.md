@@ -10,7 +10,7 @@ ______________
 Response of data in JSON format
 
 ``` php
-return_JSON($data, $resp_code, $header)
+renderJSON($data, $resp_code, $header)
 ```
 
 - `$data` (array) - JSON data
@@ -23,7 +23,7 @@ __________
 Response HTML document output
 
 ``` php
-return_Layout($path_layout, $data, $resp_code, $header)
+render($path_layout, $data, $resp_code, $header)
 ```
 
 - `$path_layout` (string) - Path to document HTML layout
@@ -38,7 +38,7 @@ __________
 Response string data
 
 ``` php
-return_Str($str, $resp_code, $header)
+renderStr($str, $resp_code, $header)
 ```
 
 - `$str` (string) - String data.
@@ -77,13 +77,13 @@ class DebugController extends AppControllers
             if($model->validation() != false){
                 $data = $model->getData();
 
-                return $this->return_Layout($this->base_layout, 
+                return $this->render($this->base_layout, 
                 [
                     "data" => $data
                 ]);
             }  
 
-            return $this->return_Str($model->getError()["message"]);          
+            return $this->renderStr($model->getError()["message"]);          
         }
         //------------------------  
 
@@ -109,14 +109,14 @@ class DebugController extends AppControllers
             if($model->validation() != false){
                 $data = $model->getData();
 
-                return $this->return_Layout($this->base_layout, 
+                return $this->render($this->base_layout, 
                 [
                     "view" => $view,
                     "data" => $data
                 ]);
             }
 
-            return $this->return_Str($model->getError()["message"]);
+            return $this->renderStr($model->getError()["message"]);
         }
         //------------------------
 
@@ -158,10 +158,10 @@ class MyController extends AppControllers
             $model->number = $req::getParamGET("number");
 
             if($model->validation()){
-                return $this->return_JSON(["status" => "OK"]);
+                return $this->renderJSON(["status" => "OK"]);
             }
 
-            return $this->return_JSON([
+            return $this->renderJSON([
                 "status" => "NO", 
                 "message" => $model->getError()["message"],
             ]);
@@ -187,10 +187,10 @@ class MyController extends AppControllers
             $model->number = $req::getParamGET("number");
 
             if($model->validation()){
-                return $this->return_JSON(["status" => "OK"]);
+                return $this->renderJSON(["status" => "OK"]);
             }
 
-            return $this->return_JSON([
+            return $this->renderJSON([
                 "status" => "NO", 
                 "message" => $model->getError()["message"],
             ]);
