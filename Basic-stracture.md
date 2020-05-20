@@ -19,3 +19,6 @@
 `/views/` - folder for views
 
 `/views/layout/` - folder for layouts
+
+`/views_media/` - folder for css, js and other files. 
+
