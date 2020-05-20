@@ -40,7 +40,7 @@ isOPTIONS
 ***
 **HTML sanitize**
 
-`\approot\classes\Sanitize::html_sanitize(string $str)`
+`\approot\classes\Sanitize::html(string $str)`
 
 on based
 
