@@ -2,13 +2,28 @@
 ___________
 **Requirements**
 
-mbstring
+- PHP-7.3
 
-[https://www.php.net/manual/en/mbstring.installation.php](https://www.php.net/manual/en/mbstring.installation.php)
-
-Example lnstall for UNIX
+- [mbstring](https://www.php.net/manual/en/mbstring.installation.php). Example lnstall for UNIX
 `sudo apt-get install php7.0-mbstring`
 
+_____________
+
+**Reccomendations**
+
+Setting php.ini
+
+```
+session.gc_maxlifetime = 0
+session.gc_probability = 0 // default is "1"
+session.gc_divisor = 0 // default is "1000"
+session.use_strict_mode = 1
+;session.cookie_secure = 1 // if server will worked in HTTPS only, that uncomment
+session.name = "PHPSESSID"
+session.use_trans_sid = off
+session.cookie_samesite = 'Strict'
+session.cookie_httponly = 1
+```
 _____________
 
 ### 1) 
