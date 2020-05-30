@@ -17,6 +17,8 @@
 
 [View](https://github.com/semiromid/framework-php-1/wiki/View)
 
+[Authentication](https://github.com/semiromid/framework-php-1/wiki/Authentication)
+
 [Debug panel](https://github.com/semiromid/framework-php-1/wiki/Debug-panel)
 
 [Other useful things](https://github.com/semiromid/framework-php-1/wiki/Other-useful-things)
