@@ -71,8 +71,6 @@ use approot\classes\authentication\user\login_middleware\LoginByAPI_KEY;
 class UserAuthentication implements \approot\classes\authentication\interfaces\UserIdentity
 {
 
-
-
     public static function verifyBySessionCookie(string $id)
     {
         if($id !== "123"){
