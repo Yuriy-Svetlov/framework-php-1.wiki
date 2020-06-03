@@ -108,24 +108,6 @@ class UserAuthentication implements \approot\classes\authentication\interfaces\U
         ];
     }
 
-
-
-    public static function verifyByAPI_KEY(string $data_header_auth): bool
-    {      
-
-        $api_key = str_replace('API_KEY ', '', $data_header_auth);
-
-        if($api_key !== "45%3rfh./,]!=-&FcvFRDVdvm,kl|z.>?"){
-
-            LoginByAPI_KEY::responseData(NULL, "Invalid API_KEY", 403);
-            return false;
-        }
-
-        return true; 
-
-    }
-
-
 }
 ```
 
