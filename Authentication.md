@@ -59,9 +59,6 @@ _____________
 declare(strict_types=1);
 namespace app\models;
 
-use approot\classes\authentication\user\login_middleware\LoginByAPI_KEY;
-
-
 class UserAuthentication implements \approot\classes\authentication\interfaces\UserIdentity
 {
 
