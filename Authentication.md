@@ -95,16 +95,6 @@ class UserAuthentication implements \approot\classes\authentication\interfaces\U
         // [1] Get from cookie user ID and find in database user ID
         // [2] Check user access (Check fingerprint + other)
 
-        /*
-        if($_SESSION['user_ip'] !== $_SERVER['REMOTE_ADDR']){
-            // Remove session
-            setcookie("PHPSESSID", "", time());
-            $_SESSION = [];
-            session_destroy();
-            return false; 
-        }
-        */
-
         if($data_cookie !== "gen_new_key-123"){
             return false;
         }
