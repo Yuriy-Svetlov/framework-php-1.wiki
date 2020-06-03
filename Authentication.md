@@ -16,12 +16,14 @@ Initialization required before functions call `App::$user::isGuest()` and `App::
 \approot\classes\authentication\user\login_middleware\LoginBySessionFile::init()
 ```
 _____________
+Opening user session
 
-User authentication verification is either guest or not.
 ``` php
-App::$user::isGuest()
+\approot\classes\authentication\user\login_middleware\Login::login($user_data, $save_user_login, $seconds)
 ```
-- `return`(boolean) true if user is guest or false otherwise
+- `user_data` (array) - User data. Array must contain user id key `id`. Array must contain key `auth_key`.
+- `save_user_login` (bool)
+- `seconds` (int)
 _____________
 
 Logout — removes user cookie, user session cookie and user session file.
@@ -29,6 +31,22 @@ Logout — removes user cookie, user session cookie and user session file.
 ``` php
 \approot\classes\authentication\user\login_middleware\Login::logout()
 ```
+_____________
+
+User authentication verification is either guest or not.
+``` php
+App::$user::isGuest()
+```
+- `return`(boolean) - true if user is guest or false otherwise
+
+_____________
+
+Returns user information from array that was passed to `\approot\classes\authentication\user\login_middleware\Login::login`
+``` php
+App::$user::$user_identify
+```
+- `return`(array) - authentication user info
+
 _____________
 
 ### Authentication by session files
