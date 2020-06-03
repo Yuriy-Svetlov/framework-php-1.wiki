@@ -35,7 +35,7 @@ _____________
 
 User authentication verification is either guest or not.
 ``` php
-App::$user::isGuest()
+\approot\App::$user::isGuest()
 ```
 - `return`(boolean) - true if user is guest or false otherwise
 
@@ -43,7 +43,7 @@ _____________
 
 Returns user information from array that was passed to `\approot\classes\authentication\user\login_middleware\Login::login`
 ``` php
-App::$user::$user_identify
+\approot\App::$user::$user_identify
 ```
 - `return`(array) - authentication user info
 
