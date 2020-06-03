@@ -213,7 +213,5 @@ class IndexController extends AppControllers
 
 ### Authentication by API_KEY
 
-`\approot\classes\authentication\user\login_middleware\LoginBySessionFile::init()`
 
-Initialization required before functions call `App::$user::isGuest()`
 
