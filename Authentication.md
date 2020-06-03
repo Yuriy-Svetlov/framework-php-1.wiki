@@ -7,12 +7,31 @@
 * Authentication by session located in db (not done)
 * Authentication by API_KEY
 
-### Authentication by session files
 
-`\approot\classes\authentication\user\login_middleware\LoginBySessionFile::init()`
+### Methods
 
 Initialization required before functions call `App::$user::isGuest()` and `App::$user::$user_identify` 
 
+``` php
+\approot\classes\authentication\user\login_middleware\LoginBySessionFile::init()
+```
+_____________
+
+User authentication verification is either guest or not.
+``` php
+App::$user::isGuest()
+```
+- `return`(boolean) true if user is guest or false otherwise
+_____________
+
+Logout — removes user cookie, user session cookie and user session file.
+
+``` php
+\approot\classes\authentication\user\login_middleware\Login::logout()
+```
+_____________
+
+### Authentication by session files
 
 **Example**
 
