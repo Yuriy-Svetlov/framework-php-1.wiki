@@ -15,8 +15,8 @@ Setting php.ini
 
 ```
 session.gc_maxlifetime = 0
-session.gc_probability = 0 //If one instance of PHP on one site (or many sites on this framework, then set '0'). If not than leave the default value "1"
-session.gc_divisor = 0 //If one instance of PHP on one site (or many sites on this framework, then set '0'). If not than leave the default value "1000"
+session.gc_probability = 0 //If one site (or many sites on this framework and one instance of PHP, then set '0'). If not than leave the default value "1"
+session.gc_divisor = 0 //If one site (or many sites on this framework and one instance of PHP, then set '0').  If not than leave the default value "1000"
 session.use_strict_mode = 1
 ;session.cookie_secure = 1 // if server will worked in HTTPS only, that uncomment
 session.name = "PHPSESSID"
