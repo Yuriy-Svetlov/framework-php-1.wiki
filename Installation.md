@@ -2,7 +2,7 @@
 ___________
 **Requirements**
 
-- PHP-7.3
+- PHP >= v7.0
 
 - [mbstring](https://www.php.net/manual/en/mbstring.installation.php). Example lnstall for UNIX
 `sudo apt-get install php7.0-mbstring`
