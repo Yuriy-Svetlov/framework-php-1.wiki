@@ -47,6 +47,17 @@ renderStr($str, $resp_code, $header)
 
 __________
 
+Called before сalled action.
+
+beforeInit($data);
+init($data);
+afterInit($data);
+
+- `$data` (array) - any data 
+
+__________
+
+
 **Examples**
 
 ``` php
@@ -140,8 +151,11 @@ class MyController extends AppControllers
 {
 
     // If need use the method
-    protected function afterInit(){
-        
+    protected function afterInit($data){
+         $action = $data["action"];       
+        if($action === "index" || $action === "post"){
+           // Do something
+        }       
     }
 
 
