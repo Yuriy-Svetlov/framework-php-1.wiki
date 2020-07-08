@@ -13,6 +13,10 @@ return [
 
 	'app' => [
 		"lang" => "en",
+		"dbs" => [
+			//"db_master" => "/../config/db_1.php",
+			//"db_master__example" => "/../config/db_1__example.php",
+		],
 		//'error_log' => '/var/log/php/php_errors.log'
 		'error_log' => __DIR__ . '/../runtime/logs/error.log',
 		"authentication" => [		
