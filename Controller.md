@@ -49,9 +49,11 @@ __________
 
 Called before сalled action.
 
+``` php
 beforeInit($data);
 init($data);
 afterInit($data);
+```
 
 - `$data` (array) - any data 
 
