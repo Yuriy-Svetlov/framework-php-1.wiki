@@ -17,6 +17,8 @@
 
 [View](https://github.com/semiromid/framework-php-1/wiki/View)
 
+[Work with database](https://github.com/semiromid/framework-php-1/wiki/Work-with-database)
+
 [Authentication](https://github.com/semiromid/framework-php-1/wiki/Authentication)
 
 [Debug panel](https://github.com/semiromid/framework-php-1/wiki/Debug-panel)
