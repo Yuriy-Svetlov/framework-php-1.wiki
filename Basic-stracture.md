@@ -2,6 +2,8 @@
 
 `/app/` - place framework.
 
+`/classes/` - For additional classes
+
 `/config/` - web-config.
 
 `/config/routing/` - web-routing.
