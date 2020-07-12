@@ -1,24 +1,18 @@
 # Controller
 
+* AppControllers
+* AppControllerAPI
+
 ### Destination
 
 `/controllers/`
 
-### Methods
+`modules/api/v1/controllers/` - as example
 
-______________
-Response of data in JSON format
-
-``` php
-renderJSON($data, $resp_code, $header)
-```
-
-- `$data` (array) - JSON data
-- `$resp_code` (bool) [default is false] - Code HTTP response, default 200. If will be 'false' HTTP code will not be setted. 
-- `$header` (bool) [default is false] - Header HTTP response, default is 'Content-Type: application/json', if will set 'false' this header will not be sended.
+## Methods
 
 __________
-
+### AppControllers
 
 Response HTML document output
 
@@ -31,14 +25,26 @@ render($path_layout, $data, $resp_code, $header)
 - `$resp_code` (bool) [default is false] - Code HTTP response, default 200. If will be 'false' HTTP code will not be setted. 
 - `$header` (bool) [default is false] - Header HTTP response, default is 'Content-Type: application/json', if will set 'false' this header will not be sended.
 
-__________
+______________
+### AppControllerAPI
+Response of data in JSON format
+
+``` php
+responseJSON($data, $resp_code, $header)
+```
+
+- `$data` (array) - JSON data
+- `$resp_code` (bool) [default is false] - Code HTTP response, default 200. If will be 'false' HTTP code will not be setted. 
+- `$header` (bool) [default is false] - Header HTTP response, default is 'Content-Type: application/json', if will set 'false' this header will not be sended.
+
+
 
 
 
 Response string data
 
 ``` php
-renderStr($str, $resp_code, $header)
+responseStr($str, $resp_code, $header)
 ```
 
 - `$str` (string) - String data.
@@ -62,6 +68,7 @@ __________
 
 **Examples**
 
+AppControllers + LoginBySessionFile
 ``` php
 <?php
 namespace app\controllers;
@@ -70,148 +77,196 @@ use approot\AppControllers;
 use approot\App;
 
 
-class DebugController extends AppControllers
+class IndexController extends AppControllers
 {
-
     private $base_layout = __DIR__ . '/../views/layouts/index.php';
 
 
 
-    public function index()
-    {
+    function afterInit($data){
+        $action = $data["action"];  
 
-        //------------------------
+        if($action === "index" || $action === "login"){
+           \approot\classes\authentication\user\login_middleware\LoginBySessionFile::init();
+        }
+    }
+
+
+
+    public function index()
+    {   
         // GET
         //------------------------
         if(App::$request->isGET()){
-            
-            $model = new \app\models\Index__GET();
 
-            if($model->validation() != false){
-                $data = $model->getData();
+            $data = [];
+            $data["layout"]["title"] = "Hello World!";
+            $data["view"]["h1"] = "Header";
+            $data["view"]["h2"] = "View";
 
-                return $this->render($this->base_layout, 
-                [
-                    "data" => $data
-                ]);
-            }  
-
-            return $this->renderStr($model->getError()["message"]);          
+            return $this->render($this->base_layout, 
+            [
+                "view" => __DIR__ . '/../views/index/index.php',                
+                "data" => $data
+            ]);
         }
         //------------------------  
 
-
         \approot\classes\ResponseCode::code(404);
     }
 
 
 
-    public function errorLog()
-    {
+    public function login()
+    {  
+        if(App::$user::isGuest() === false){
+            App::$request->redirect("http://".$_SERVER['SERVER_NAME']);
+        }
 
-        $req = App::$request;
-        $view = __DIR__ . '/../views/index/index.php';
-
-        //------------------------
         // GET
         //------------------------
-        if($req->isGET()){
-            $model = new \app\models\ErrorLog__GET();
-            $model->number = $req::getParamGET("number");
+        if(App::$request->isGET()){
 
-            if($model->validation() != false){
-                $data = $model->getData();
-
-                return $this->render($this->base_layout, 
-                [
-                    "view" => $view,
-                    "data" => $data
-                ]);
-            }
-
-            return $this->renderStr($model->getError()["message"]);
+            return $this->render($this->base_layout, [ 
+                "view" => __DIR__ . '/../views/index/login.php'
+            ]);
         }
         //------------------------
 
-
         \approot\classes\ResponseCode::code(404);
     }
-
-
+  
 }
 ``` 
 
+AppControllerAPI + LoginBySessionFile
+
 ``` php
 <?php
-namespace app\controllers;
+namespace app\modules\api\v1\controllers;
 
-use approot\AppControllers;
 use approot\App;
+use approot\classes\authentication\user\login_middleware\LoginBySessionFile;
+use app\modules\api\v1\models\index\Login__POST;
 
 
-class MyController extends AppControllers
+class IndexController extends \approot\AppControllerAPI
 {
 
-    // If need use the method
-    protected function afterInit($data){
-         $action = $data["action"];       
-        if($action === "index" || $action === "post"){
-           // Do something
-        }       
+
+    function afterInit($data){
+        LoginBySessionFile::init();
     }
 
 
-    public function index()
-    {
-        $req = App::$request;
+    public function login()
+    {  
+        if(App::$user::isGuest() === false){
+            return $this->responseJSON([
+                "error" => "Moved Temporarily", 
+                "status" => 302
+            ]);             
+        }
 
+        // POST
         //------------------------
-        // GET
-        //------------------------
-        if(App::$request->isGET()){
+        if(App::$request->isPOST()){
+            $req = App::$request;
+            $model = new Login__POST();
 
-            $model = new \app\models\MyModel();
-            $model->number = $req::getParamGET("number");
+            $data = $req::getJSON();
+            $model->username = $data["username"];
+            $model->password = $data["password"];
+            $model->save_login = $data["save_login"];
 
-            if($model->validation()){
-                return $this->renderJSON(["status" => "OK"]);
+            if($model->validation() === true){
+                if($model->login() === true){
+                    return $this->responseJSON(["status" => "OK"]);
+                }
+
+                return $this->responseJSON(["status" => "NO"]);
             }
 
-            return $this->renderJSON([
+            return $this->responseJSON([
                 "status" => "NO", 
-                "message" => $model->getError()["message"],
+                "error" => [
+                    "message" => $model->getError()["message"],
+                    "property" => $model->getError()["property"],
+                ]
             ]);
-
         }
-        //------------------------  
+        //------------------------
+
+        \approot\classes\ResponseCode::code(404);
+
+    }
+
+}
+```
+
+AppControllerAPI + LoginByAPI_KEY
+
+``` php
+<?php
+namespace app\modules\api\v1\controllers;
+
+use approot\App;
+use approot\classes\authentication\user\login_middleware\LoginByAPI_KEY;
+
+
+class UserController extends \approot\AppControllerAPI
+{
+    private $req;
+
+
+    function afterInit($data){
+        $this->req = App::$request;
+    }
+
+
+    public function user()
+    {   
+        $model = new \app\modules\api\v1\models\user\UserModel__GET();
+        $model->userid = $this->req::getParamGET('userid');
+
+        // GET
+        //------------------------
+        if($model->validation()){
+            return $this->responseJSON($model->getData()); 
+        }
+        //------------------------
+
+        return $this->responseJSON($model->getErrorModel()); 
 
         \approot\classes\ResponseCode::code(404);
     }
 
 
 
-    public function post()
+    public function friend()
     {
-        $req = App::$request;
+        LoginByAPI_KEY::init();
+        
+        if(App::$user::isGuest() === true){
+            return $this->responseJSON([
+                "error" => "Authentication required", 
+                "status" => 401
+            ]); 
+        }
 
-        //------------------------
         // GET
         //------------------------
         if(App::$request->isGET()){
-
-            $model = new \app\models\MyModel();
-            $model->number = $req::getParamGET("number");
+            $model = new \app\modules\api\v1\models\user\FriendModel__GET();
+            $model->userid = $this->req::getParamGET('userid');
 
             if($model->validation()){
-                return $this->renderJSON(["status" => "OK"]);
+                return $this->responseJSON($model->getData());                
             }
 
-            return $this->renderJSON([
-                "status" => "NO", 
-                "message" => $model->getError()["message"],
-            ]);
+            return $this->responseJSON($model->getErrorModel());
         }
-        //------------------------  
+        //------------------------
 
         \approot\classes\ResponseCode::code(404);
     }
