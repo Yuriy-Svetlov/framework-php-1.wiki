@@ -7,7 +7,7 @@
 
 `/controllers/`
 
-`modules/api/v1/controllers/` - as example
+`/modules/api/v1/controllers/` - as example
 
 ## Methods
 
