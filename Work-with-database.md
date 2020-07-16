@@ -93,7 +93,7 @@ class Task_db
     *
     *
     */
-    static function insert(\mysqli $db, $email){
+    static function insert(\mysqli $db, string $email){
 
         $sql = "INSERT INTO " . self::TABLE_NAME . " 
                 (email) 
